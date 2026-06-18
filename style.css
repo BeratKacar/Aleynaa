@@ -202,3 +202,51 @@ button {
         opacity: 0;
     }
 }
+/* --- MOBİL UYUM (RESPONSIVE) AYARLARI --- */
+/* --- MOBİL İÇİN SIKI VE TAM SIGAN AYARLAR --- */
+/* --- EN KATI VE KESİN MOBİL SIGDIRMA AYARLARI --- */
+@media (max-width: 600px) {
+    /* Pop-up ana kutusu */
+    .popup-content {
+        padding: 10px; /* İç boşluğu en minimuma indirdik */
+        width: 90%;
+        max-width: 90%;
+        /* Kutu, ekran yüksekliğinin %85'inden fazlasını kaplamayacak */
+        max-height: 85vh; 
+        
+        /* İçerikleri (başlık, fotoğraf, buton) dikeyde sıkıştırarak ortaya topluyoruz */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden; /* İçeriklerin dışarı taşmasını engeller */
+    }
+
+    /* Mobilde başlığı küçültüyoruz ki yer kaplamasın */
+    .popup-content h2 {
+        font-size: 1.2em; /* Metni küçülttük */
+        margin-top: 0;
+        margin-bottom: 5px; /* Fotoğrafla aradaki boşluğu azalttık */
+    }
+
+    /* Fotoğrafı *çok daha katı* bir şekilde sınırlıyoruz. Kesin çözüm burası. */
+    .surprise-photo {
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        /* Fotoğraf, ekran yüksekliğinin en fazla %30'unu kaplayabilir.
+           Bu, dikey telefonlarda kesinlikle butona yer bırakacaktır. */
+        max-height: 30vh; 
+        object-fit: contain; /* En-boy oranını bozmadan sığdırır */
+        margin-bottom: 5px; /* Butonla aradaki boşluğu azalttık */
+        margin-top: 0;
+    }
+
+    /* Kapat butonunu dikeyde sığdırmak için sıkıştırıyoruz */
+    #closePopup {
+        font-size: 1em;
+        padding: 8px 15px; /* Buton paddingini azalttık */
+        margin-top: 0;
+        z-index: 1001; /* Butonun her zaman en üstte kalmasını garanti eder */
+    }
+}
