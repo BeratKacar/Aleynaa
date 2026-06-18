@@ -1,0 +1,204 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('a.png') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 30px 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    position: relative;
+    display: flex; /* İçeriklerin ortalanması için flex kullanabiliriz */
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-image { /* Burası güncellendi */
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ff69b4;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease-in-out; /* Fotoğraf değişimine yumuşak geçiş ekledik */
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #ff69b4;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px; 
+    margin-top: 20px;
+    position: relative; 
+    z-index: 1;
+    width: 100%;
+    max-width: 300px;
+    
+    /* ÖNEMLİ: Kapsayıcı yüksekliğini sabitle */
+    /* Butonlar 46px civarı yüksekliğinde + padding. Güvenli bir değer verelim. */
+    height: auto; 
+    min-height: 50px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#yesBtn {
+    background-color: #4CAF50;
+    color: white;
+    z-index: 20;
+    position: absolute;
+    left: 20px; /* Soldan biraz boşluk bırak */
+    top: 5px;
+    /* YES butonu sola hizalı kalsın */
+}
+
+#yesBtn:hover {
+    background-color: #45a049;
+    transform: translateY(-3px);
+}
+
+
+#noBtn {
+    background-color: #f44336;
+    color: white;
+    
+    /* BAŞLANGIÇTA: Yes butonunun sağında dursun */
+    position: absolute;
+    right: 20px; /* Sağdan boşluk bırak */
+    top: 5px; /* Üstten hizala */
+    
+    z-index: 10;
+    width: 120px; /* Sabit genişlik */
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#noBtn:hover {
+    background-color: #da190b;
+}
+
+
+/* Pop-up (sürpriz fotoğraf ve konfeti için) - AYNI KALDI */
+.popup-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.popup-container.show {
+    display: flex;
+    opacity: 1;
+}
+
+.popup-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    transform: scale(0.8);
+    transition: transform 0.5s ease;
+    position: relative;
+    color: #333;
+    max-width: 90%;
+}
+
+.popup-container.show .popup-content {
+    transform: scale(1);
+}
+
+.surprise-photo {
+    max-width: 720px;   /* İdeal boy */
+    max-height: 720px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 5px solid #ff69b4;
+}
+
+
+.popup-content h2 {
+    color: #ff69b4;
+    font-size: 2em;
+    margin-top: 0;
+}
+
+#closePopup {
+    background-color: #ff69b4;
+    color: white;
+    margin-top: 20px;
+}
+
+#closePopup:hover {
+    background-color: #e05e9d;
+}
+
+/* Konfeti için CSS - AYNI KALDI */
+.confetti {
+    position: absolute;
+    width: 14px;              /* Yıldızın temel boyutu */
+    height: 14px;
+    background-color: var(--confetti-color);
+    clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+    );                        /* 5 köşeli yıldız */
+    animation: fall linear forwards;
+    pointer-events: none;
+    will-change: transform;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotateZ(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotateZ(720deg);
+        opacity: 0;
+    }
+}
